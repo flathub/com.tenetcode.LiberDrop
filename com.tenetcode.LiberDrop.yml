@@ -1,6 +1,6 @@
 id: com.tenetcode.LiberDrop
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 command: liberdrop
 finish-args:
@@ -11,37 +11,26 @@ finish-args:
   - --share=network
   - --filesystem=xdg-download
 modules:
-  - name: unsquashfs
-    buildsystem: simple
-    build-commands:
-      - XZ_SUPPORT=1 make -C squashfs-tools -j ${FLATPAK_BUILDER_N_JOBS} unsquashfs
-      - install -Dpm755 -t "${FLATPAK_DEST}/bin" squashfs-tools/unsquashfs
-    sources:
-      - type: git
-        url: https://github.com/plougher/squashfs-tools.git
-        tag: 4.6.1
-        commit: d8cb82d9840330f9344ec37b992595b5d7b44184
   - name: liberdrop
     buildsystem: simple
     build-commands:
-      - unsquashfs -dest source -quiet -no-progress liberdrop.snap
       - mkdir -p ${FLATPAK_DEST}/share ${FLATPAK_DEST}/bin
-      - mv source/data source/lib source/liberdrop ${FLATPAK_DEST}/share/
+      - cp -a data lib liberdrop ${FLATPAK_DEST}/share/
       - ln -s ../share/liberdrop ${FLATPAK_DEST}/bin/liberdrop
-      - install -Dm644 source/meta/gui/liberdrop.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
-      - install -Dm644 source/usr/share/metainfo/${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo/
-      - install -Dm644 source/meta/gui/liberdrop.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 liberdrop.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/${FLATPAK_ID}.png
+      - install -Dm644 ${FLATPAK_ID}.metainfo.xml -t ${FLATPAK_DEST}/share/metainfo/
+      - install -Dm644 liberdrop.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
       - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
     sources:
-      - type: file
-        url: https://api.snapcraft.io/api/v1/snaps/download/M5QluFQwD01EhSL4RdXCh3H3g36J7r26_9.snap
-        sha256: 636bdb1e12f6dc8405257b2aa5c05861b7db6fe67e904cbed1edb34a2497c09a
-        dest-filename: liberdrop.snap
+      - type: archive
+        url: https://liberdrop.com/download/liberdrop_4.12.9_amd64.tar.gz
+        sha256: 3e0ceaee4cede331a629a92c961fcd6983cbbccb08ed26204cb90d0cda65e37f
+        strip-components: 0
         only-arches:
           - x86_64
-      - type: file
-        url: https://api.snapcraft.io/api/v1/snaps/download/M5QluFQwD01EhSL4RdXCh3H3g36J7r26_10.snap
-        sha256: 646fcf4df63a4af069a37b77d07d176ef32da761c5147c0946e2fe717283536d
-        dest-filename: liberdrop.snap
+      - type: archive
+        url: https://liberdrop.com/download/liberdrop_4.12.9_arm64.tar.gz
+        sha256: 970a944f98458dc8596bd73451eb95db1751a603441feb0be9765cda45594329
+        strip-components: 0
         only-arches:
           - aarch64
