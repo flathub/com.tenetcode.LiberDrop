@@ -9,7 +9,7 @@ finish-args:
   - --socket=wayland
   - --device=dri
   - --share=network
-  - --filesystem=xdg-download
+  - --filesystem=home
 modules:
   - name: liberdrop
     buildsystem: simple
@@ -23,14 +23,14 @@ modules:
       - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
     sources:
       - type: archive
-        url: https://liberdrop.com/download/liberdrop_4.12.9_amd64.tar.gz
-        sha256: 3e0ceaee4cede331a629a92c961fcd6983cbbccb08ed26204cb90d0cda65e37f
+        url: https://liberdrop.com/download/liberdrop_4.12.28_amd64.tar.gz
+        sha256: 208c070e2594e6c0a3a0f3b1dbd91384eccef4116451f2209faaf4734da890f3
         strip-components: 0
         only-arches:
           - x86_64
       - type: archive
-        url: https://liberdrop.com/download/liberdrop_4.12.9_arm64.tar.gz
-        sha256: 970a944f98458dc8596bd73451eb95db1751a603441feb0be9765cda45594329
+        url: https://liberdrop.com/download/liberdrop_4.12.28_arm64.tar.gz
+        sha256: 283391205431b2d272e16c28b4edf079a860b44665e578a8a573506e1dcaae0c
         strip-components: 0
         only-arches:
           - aarch64
