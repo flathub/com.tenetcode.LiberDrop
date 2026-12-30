@@ -23,14 +23,14 @@ modules:
       - desktop-file-edit --set-icon=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
     sources:
       - type: archive
-        url: https://liberdrop.com/download/liberdrop_4.12.28_amd64.tar.gz
-        sha256: 208c070e2594e6c0a3a0f3b1dbd91384eccef4116451f2209faaf4734da890f3
+        url: https://liberdrop.com/download/liberdrop_4.12.30_amd64.tar.gz
+        sha256: 4b443440bbfca7fdca0ef424319f76618de460c0c3f54c7ba136a296f64fc106
         strip-components: 0
         only-arches:
           - x86_64
       - type: archive
-        url: https://liberdrop.com/download/liberdrop_4.12.28_arm64.tar.gz
-        sha256: 283391205431b2d272e16c28b4edf079a860b44665e578a8a573506e1dcaae0c
+        url: https://liberdrop.com/download/liberdrop_4.12.30_arm64.tar.gz
+        sha256: 495eeb0936eaaf256721792501ed7fb9f8b87d7f6df7387aa6b6a2b7810e5e9e
         strip-components: 0
         only-arches:
           - aarch64
